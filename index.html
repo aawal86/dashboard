@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10254b">
+
+<title>Abdul Awal Dashboard</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body{
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:#f0f3f9;
+ color:#1c2940;
+}
+
+/* HEADER */
+.header{
+ background:linear-gradient(120deg,#10254b,#2868d9);
+ color:white;
+ text-align:center;
+ padding:17px 10px;
+}
+
+.header h1{
+ font-size:23px;
+ letter-spacing:.3px;
+}
+
+.header p{
+ font-size:11px;
+ margin-top:5px;
+ color:#dce8ff;
+}
+
+.clock{
+ margin-top:9px;
+ font-size:13px;
+}
+
+/* MAIN */
+.container{
+ max-width:1250px;
+ margin:auto;
+ padding:15px;
+}
+
+/* SECTION */
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:17px 0 10px;
+}
+
+.section-title h2{
+ font-size:16px;
+}
+
+/* SEARCH */
+.search{
+ width:100%;
+ padding:11px 13px;
+ border:1px solid #dce3ef;
+ border-radius:9px;
+ background:white;
+ font-size:13px;
+ outline:none;
+}
+
+.search:focus{
+ border-color:#2868d9;
+}
+
+/* WEBSITE GRID */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:10px;
+}
+
+/* CARD */
+.card{
+ background:white;
+ border:1px solid #e3e8f1;
+ border-radius:11px;
+ padding:12px 8px;
+ text-align:center;
+ box-shadow:0 3px 9px rgba(0,0,0,.04);
+ transition:.2s;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+}
+
+.card:hover{
+ transform:translateY(-3px);
+ box-shadow:0 7px 15px rgba(0,0,0,.09);
+ border-color:#b8ccf5;
+}
+
+.icon{
+ font-size:25px;
+ margin-bottom:7px;
+}
+
+.card h3{
+ font-size:12px;
+ line-height:1.4;
+ min-height:30px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.card p{
+ font-size:10px;
+ color:#78849a;
+ line-height:1.4;
+ margin:5px 0 10px;
+ flex:1;
+}
+
+.card a{
+ display:block;
+ background:#2868d9;
+ color:white;
+ text-decoration:none;
+ font-size:10px;
+ font-weight:bold;
+ padding:8px 3px;
+ border-radius:6px;
+}
+
+.card a:hover{
+ background:#174cae;
+}
+
+/* QUICK ACCESS */
+.quick{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+
+.quick .card{
+ flex-direction:row;
+ align-items:center;
+ text-align:left;
+ gap:12px;
+ padding:12px;
+}
+
+.quick .icon{
+ margin:0;
+ font-size:27px;
+}
+
+.quick .info{
+ flex:1;
+ min-width:0;
+}
+
+.quick .info h3{
+ justify-content:flex-start;
+ min-height:auto;
+ font-size:13px;
+}
+
+.quick .info p{
+ margin:4px 0 0;
+}
+
+.quick .card a{
+ min-width:65px;
+}
+
+/* FOOTER */
+.footer{
+ text-align:center;
+ color:#8993a5;
+ font-size:10px;
+ padding:22px 5px 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ .grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+}
+
+@media(max-width:600px){
+ .header{
+  padding:15px 8px;
+ }
+
+ .header h1{
+  font-size:20px;
+ }
+
+ .container{
+  padding:10px;
+ }
+
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+ }
+
+ .card{
+  padding:11px 7px;
+ }
+
+ .quick{
+  grid-template-columns:1fr;
+ }
+
+ .section-title h2{
+  font-size:15px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+ <h1>👤 Abdul Awal Dashboard</h1>
+ <p>Personal Digital Office & Website Center</p>
+ <div class="clock" id="clock">Loading...</div>
+</header>
+
+<main class="container">
+
+ <!-- SEARCH -->
+ <input
+  type="search"
+  id="search"
+  class="search"
+  placeholder="🔍 Search your websites..."
+  aria-label="Search websites"
+ >
+
+ <!-- WEBSITES -->
+ <div class="section-title">
+  <h2>🌐 My Websites</h2>
+ </div>
+
+ <div class="grid" id="websiteGrid">
+
+  <div class="card" data-search="family management family expenses">
+   <div class="icon">🏡</div>
+   <h3>Family Management</h3>
+   <p>Family Expenses & Management</p>
+   <a href="https://aawal86.github.io/familyexpenses/" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card" data-search="personal portfolio profile">
+   <div class="icon">👤</div>
+   <h3>Personal Portfolio</h3>
+   <p>Personal Profile & Career</p>
+   <a href="https://aawal86.github.io/portfolio" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card" data-search="mosque management">
+   <div class="icon">🕌</div>
+   <h3>Mosque Management</h3>
+   <p>Mosque Accounts & Management</p>
+   <a href="https://aawal86.github.io/mosque" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card" data-search="personal accounts finance">
+   <div class="icon">💰</div>
+   <h3>Personal Accounts</h3>
+   <p>Income & Expense Records</p>
+   <a href="https://aawal86.github.io/accounts" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card" data-search="cfa childhood friends association">
+   <div class="icon">🤝</div>
+   <h3>CFA Main Website</h3>
+   <p>Childhood Friends Association</p>
+   <a href="https://childhoodfriendsassociation.github.io/cfa" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card" data-search="cfa admin association">
+   <div class="icon">🗂️</div>
+   <h3>CFA Admin</h3>
+   <p>Association Admin Panel</p>
+   <a href="https://aawal86.github.io/cfaadmin" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card" data-search="apostille document service">
+   <div class="icon">📜</div>
+   <h3>Apostille</h3>
+   <p>Document Apostille Service</p>
+   <a href="https://aawal86.github.io/apostille/" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card" data-search="ilovepdf pdf converter">
+   <div class="icon">📄</div>
+   <h3>iLovePDF</h3>
+   <p>PDF Merge, Split & Convert</p>
+   <a href="https://www.ilovepdf.com/" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card" data-search="facebook social media">
+   <div class="icon">📘</div>
+   <h3>Facebook</h3>
+   <p>Social Network</p>
+   <a href="https://www.facebook.com/" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card" data-search="youtube video">
+   <div class="icon">▶️</div>
+   <h3>YouTube</h3>
+   <p>Videos & Learning</p>
+   <a href="https://www.youtube.com/" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+ </div>
+
+ <p id="noResult" style="display:none;text-align:center;padding:20px;color:#78849a">
+  No website found.
+ </p>
+
+ <!-- QUICK ACCESS -->
+ <div class="section-title">
+  <h2>⚡ Quick Access</h2>
+ </div>
+
+ <div class="quick">
+
+  <div class="card">
+   <div class="icon">✉️</div>
+   <div class="info">
+    <h3>Gmail</h3>
+    <p>Email Management</p>
+   </div>
+   <a href="https://mail.google.com/" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+  <div class="card">
+   <div class="icon">📅</div>
+   <div class="info">
+    <h3>Google Calendar</h3>
+    <p>Schedule & Appointments</p>
+   </div>
+   <a href="https://calendar.google.com/" target="_blank" rel="noopener">OPEN ↗</a>
+  </div>
+
+ </div>
+
+</main>
+
+<footer class="footer">
+ Abdul Awal Dashboard © 2026
+<br>
+Personal Digital Office
+</footer>
+
+<script>
+// LIVE DATE & TIME
+function updateClock(){
+ const now=new Date();
+
+ const date=now.toLocaleDateString("en-GB",{
+  weekday:"short",
+  day:"2-digit",
+  month:"short",
+  year:"numeric"
+ });
+
+ const time=now.toLocaleTimeString("en-US",{
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit"
+ });
+
+ document.getElementById("clock").textContent=
+ date+" | "+time;
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+// WEBSITE SEARCH
+const search=document.getElementById("search");
+const cards=document.querySelectorAll("#websiteGrid .card");
+const noResult=document.getElementById("noResult");
+
+search.addEventListener("input",function(){
+
+ const query=this.value.toLowerCase().trim();
+ let count=0;
+
+ cards.forEach(card=>{
+
+  const text=(
+   card.innerText+" "+
+   card.dataset.search
+  ).toLowerCase();
+
+  const match=text.includes(query);
+
+  card.style.display=match?"flex":"none";
+
+  if(match) count++;
+ });
+
+ noResult.style.display=count===0?"block":"none";
+
+});
+</script>
+
+</body>
+</html>
