@@ -271,6 +271,7 @@ function showCfaMonthlyWelcome(){
 }
 if(!document.getElementById('cfaParentPopupStyle')){const st=document.createElement('style');st.id='cfaParentPopupStyle';st.textContent='@keyframes cfaParentPopupTimer{to{transform:scaleX(0)}}';document.head.appendChild(st);}
 function show(k){
+ if(k===6)showCfaMonthlyWelcome();
  const h=k==='home';
  home.style.display=h?'block':'none';
  document.querySelectorAll('iframe').forEach((f,i)=>f.classList.toggle('show',i===k));
