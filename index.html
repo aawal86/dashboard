@@ -250,11 +250,12 @@ function installHomeButton(frame){
   if(!d||!d.body||d.getElementById('controlCenterHomeBtn'))return;
   const st=d.createElement('style');
   st.id='controlCenterHomeButtonStyle';
-  st.textContent='#controlCenterHomeBtn{position:fixed;z-index:2147483000;top:calc(10px + env(safe-area-inset-top));left:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #cbd5e1;border-radius:999px;background:rgba(255,255,255,.97);color:#172033;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 3px 14px rgba(15,23,42,.16);cursor:pointer}#controlCenterHomeBtn:active{transform:scale(.97)}';
+  st.textContent='#controlCenterHomeBtn{position:fixed;z-index:2147483000;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 17px;border:1px solid #d9b25f;border-radius:999px;background:rgba(255,255,255,.98);color:#172033;font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 4px 16px rgba(15,23,42,.2);cursor:pointer;white-space:nowrap}#controlCenterHomeBtn:active{transform:translateX(-50%) scale(.97)}#controlCenterHomeBtn .homeIcon{font-size:16px;line-height:1}';
   (d.head||d.documentElement).appendChild(st);
   const b=d.createElement('button');
-  b.id='controlCenterHomeBtn';b.type='button';b.textContent='← Home';
-  b.setAttribute('aria-label','Back to Control Center Home');
+  b.id='controlCenterHomeBtn';b.type='button';
+  b.innerHTML='<span class="homeIcon" aria-hidden="true">🏠</span><span>Home</span>';
+  b.setAttribute('aria-label','Home — Back to Control Center');
   b.addEventListener('click',()=>{try{frame.contentWindow.parent.__controlCenterGoHome()}catch(e){}});
   d.body.appendChild(b);
  }catch(e){console.warn('Could not add Home button to embedded dashboard:',e)}
