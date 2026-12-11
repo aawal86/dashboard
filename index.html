@@ -193,6 +193,22 @@ header h1{color:#2d414b}.hb{border:1px solid #d5e0dc;background:#ffffffa6;color:
   .backup-tool{font-size:9.5px;padding:5px 7px}
 }
 </style>
+
+<!-- Personal Cloud Sync endpoint configuration.
+     Endpoint is recorded here only; data sync remains disabled until the
+     authenticated Apps Script read/write handlers are installed and tested. -->
+<script id="personal-cloud-sync-config">
+window.PERSONAL_CLOUD_SYNC_CONFIG = Object.freeze({
+  endpoint: "https://script.google.com/macros/s/AKfycbyNzyOij0z-J4xerrDcAAivYfsYfS4xvuvLPyd_JxlkSQAwiDrhShQVNnDVDuhxi0BB/exec",
+  spreadsheetId: "1prKLdMy9jAvidmP-95q2Q1wFiR66k036eWC7iLtH_vI",
+  systems: Object.freeze({
+    myEconomy: "abdul_fin_v22",
+    homeFinance: "operational_expenses_data",
+    alNurJammeMosque: "payment_records_data"
+  }),
+  enabled: false
+});
+</script>
 </head><body>
 <aside><div class="brand"><img class="brand-photo" src="https://drive.google.com/thumbnail?id=1wdhnza5ir-4AoAeeUHigSFDqTyhBRP0u&sz=w256" alt="Abdul Awal" referrerpolicy="no-referrer"><div><b>Abdul Awal</b><small>Control Center</small></div></div>
 <div class="lbl">Overview</div><nav id="nav"></nav>
