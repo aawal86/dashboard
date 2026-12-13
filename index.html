@@ -346,6 +346,19 @@ function buildBottomNav(){
   if(i<2){const [icon,label,key]=item;return '<button class="nav-option" type="button" data-k="'+key+'"><span>'+icon+'</span>'+label+'</button>';}
   const [icon,label,url]=item;return '<a class="nav-option" href="'+url+'" target="_blank" rel="noopener noreferrer"><span>'+icon+'</span>'+label+'</a>';
  }).join('')+'</div></details>').join('');
+ // Keep only one navigation dropdown open at a time.
+ const groupsList=el.querySelectorAll('details.nav-group');
+ groupsList.forEach(group=>{
+  group.addEventListener('toggle',()=>{
+   if(!group.open)return;
+   groupsList.forEach(other=>{if(other!==group&&other.open)other.open=false;});
+  });
+ });
+ // Close any open dropdown when the user taps outside the navigation.
+ document.addEventListener('click',event=>{
+  if(el.contains(event.target))return;
+  groupsList.forEach(group=>{if(group.open)group.open=false;});
+ });
 }
 buildBottomNav();
 
