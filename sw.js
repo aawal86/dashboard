@@ -1,4 +1,4 @@
-const CACHE_NAME='dashboard-pwa-v1';
+const CACHE_NAME='dashboard-pwa-v2';
 const APP_SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon.svg'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));
@@ -14,7 +14,7 @@ self.addEventListener('fetch',event=>{
  const url=new URL(request.url);
  if(url.origin!==self.location.origin)return;
  if(request.mode==='navigate'){
-  event.respondWith(fetch(request).then(response=>{
+  event.respondWith(fetch(request,{cache:'no-store'}).then(response=>{
    if(response.ok)caches.open(CACHE_NAME).then(cache=>cache.put('./index.html',response.clone()));
    return response;
   }).catch(()=>caches.match('./index.html').then(cached=>cached||caches.match('./'))));
