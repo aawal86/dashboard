@@ -242,6 +242,42 @@ main{width:100%;padding-bottom:64px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>#installApp{display:none}</style>
+
+<style id="dashboard-navigation-refresh-theme-v3">
+/* Always-visible bottom navigation */
+#bottomNav.site-nav:not(.open){display:flex!important}
+#bottomNav.site-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:2147482000!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;justify-content:space-around!important;gap:7px!important;padding:9px 10px calc(9px + env(safe-area-inset-bottom))!important;background:rgba(10,25,42,.97)!important;border-top:1px solid #24506a!important;box-shadow:0 -8px 28px rgba(0,0,0,.34)!important;backdrop-filter:blur(14px)!important}
+#bottomNav .nav-group>summary{background:#15364b!important;border:1px solid #2d6075!important;color:#e7f4f6!important}
+#bottomNav .nav-group[open]>summary{background:#1b5361!important;border-color:#55b7a5!important;color:#fff!important}
+#bottomNav .nav-dropdown{background:#10283a!important;border:1px solid #2b5b70!important;box-shadow:0 14px 35px #0009!important}
+#bottomNav .nav-option{color:#e4f0f2!important}
+#bottomNav .nav-option:hover{background:#1b4656!important;color:#8de0cb!important}
+#menu{display:none!important}
+/* Deep teal / midnight theme */
+:root{--bg:#091824;--panel:#102638;--line:#284354;--tx:#e6f0f2;--mut:#9ab0bb;--gold:#62c6ad;--gold2:#8de0cb}
+html,body{background:#091824!important;color:#e6f0f2!important}
+body{background:radial-gradient(1100px 620px at 80% -12%,#17475a 0,transparent 65%),linear-gradient(145deg,#091824,#0d2635 60%,#102b38)!important;color:#e6f0f2!important}
+header{background:#0d2231ed!important;border-bottom:1px solid #284354!important}
+header h1{color:#e6f0f2!important}
+.hb{background:#143448!important;border-color:#31576a!important;color:#e6f0f2!important}
+.hero{background:radial-gradient(700px 240px at 90% -20%,#48bda42b,transparent 70%),linear-gradient(125deg,#14384a,#102638 65%,#12313d)!important;border:1px solid #2d665f!important;color:#e6f0f2!important}
+.hero-kicker{color:#8de0cb!important}.hero h2{color:#f0fbfa!important}.hero p{color:#b7cbd0!important}.hero-pill{background:#173c4b!important;border-color:#315a65!important;color:#d9eeee!important}
+.backup-panel{background:linear-gradient(135deg,#123143,#0d2635)!important;border-color:#28586a!important;box-shadow:0 8px 26px #0003!important}
+.backup-panel-head h3{color:#e6f0f2!important}.backup-panel-head p,.backup-note{color:#a9c0c8!important}
+.backup-tool{background:#17394b!important;border-color:#315b6d!important;color:#e6f0f2!important}.backup-tool.gold{background:linear-gradient(135deg,#68cbb2,#278d83)!important;color:#06241f!important}
+.auto-row{border-color:#2b4c5c!important}.auto-row label{color:#d9e9eb!important}.auto-row small{color:#9ab0bb!important}
+#backupToast{background:#102c3b!important;border-color:#3a8277!important;color:#e8f6f3!important}
+#home{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+@media(max-width:820px){
+ body{overflow-x:hidden!important;overflow-y:auto!important;min-height:100dvh!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}
+ main{height:auto!important;min-height:100dvh!important}
+ #sec{flex:1 0 auto!important;min-height:calc(100dvh - 64px)!important;overflow:visible!important}
+ #home{position:relative!important;inset:auto!important;min-height:calc(100dvh - 64px)!important;overflow:visible!important;padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+ #bottomNav.site-nav{flex-wrap:nowrap!important;justify-content:space-around!important;gap:4px!important;padding-left:5px!important;padding-right:5px!important}
+ #bottomNav .nav-group>summary{padding:9px 8px!important;font-size:11px!important;gap:5px!important;white-space:nowrap!important}
+ #bottomNav .nav-dropdown{position:fixed!important;left:8px!important;right:8px!important;bottom:calc(62px + env(safe-area-inset-bottom))!important;top:auto!important;min-width:0!important;max-height:58vh!important}
+}
+</style>
 </head><body>
 <aside><div class="brand"><img class="brand-photo" src="https://drive.google.com/thumbnail?id=1wdhnza5ir-4AoAeeUHigSFDqTyhBRP0u&sz=w256" alt="Abdul Awal" referrerpolicy="no-referrer"><div><b>Abdul Awal</b><small>Control Center</small></div></div>
 <div class="lbl">Overview</div><nav id="nav"></nav>
@@ -381,7 +417,7 @@ let lastAutoRun=0;
 async function runAutoBackups(){const settings=getAuto(),now=Date.now();if(now-lastAutoRun<45000)return;lastAutoRun=now;for(let i=0;i<M.length;i++){if(settings[i]){try{await autoSnapshot(i)}catch(e){console.warn('Automatic backup failed for system',i,e)}}}}
 updateAutoUI();setInterval(runAutoBackups,300000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')runAutoBackups()});window.addEventListener('pagehide',()=>{runAutoBackups()});
 
-$('#menu').onclick=()=>document.getElementById('bottomNav').classList.toggle('open');$('#shade').onclick=()=>document.body.classList.remove('open');
+$('#menu').onclick=()=>document.getElementById('bottomNav').classList.add('open');$('#shade').onclick=()=>document.body.classList.remove('open');
 $('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
 $('#homeBtn').onclick=()=>show('home');
 function tick(){const d=new Date();$('#clock').innerHTML=d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'})+'<br>'+d.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);
