@@ -16,9 +16,9 @@ self.addEventListener('fetch',event=>{
  if(url.origin!==self.location.origin)return;
  if(request.mode==='navigate'){
   event.respondWith(fetch(request,{cache:'no-store'}).then(response=>{
-   if(response.ok)caches.open(CACHE_NAME).then(cache=>cache.put('./index.html',response.clone()));
+   if(response.ok)caches.open(CACHE_NAME).then(cache=>cache.put(request,response.clone()));
    return response;
-  }).catch(()=>caches.match('./index.html').then(cached=>cached||caches.match('./'))));
+  }).catch(()=>caches.match(request).then(cached=>cached||caches.match('./index.html').then(home=>home||caches.match('./')))));
   return;
  }
  event.respondWith(caches.match(request).then(cached=>{
