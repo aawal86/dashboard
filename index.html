@@ -308,7 +308,8 @@ function show(k){
  const h=k==='home';
  home.style.display=h?'block':'none';
  document.querySelectorAll('iframe').forEach((f,i)=>f.classList.toggle('show',i===k));
- document.querySelectorAll('.nv').forEach(n=>n.classList.toggle('on',n.dataset.k==String(k)));\n document.querySelectorAll('#bottomNav .bn-item[data-k]').forEach(n=>n.classList.toggle('active',n.dataset.k==String(k)));
+ document.querySelectorAll('.nv').forEach(n=>n.classList.toggle('on',n.dataset.k==String(k)));
+ document.querySelectorAll('#bottomNav .bn-item[data-k]').forEach(n=>n.classList.toggle('active',n.dataset.k==String(k)));
  $('#ttl').textContent=h?'ড্যাশবোর্ড':M[k].i+'  '+M[k].n;
  if(!h){
   const f=$('#f'+k);
