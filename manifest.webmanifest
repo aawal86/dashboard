@@ -1,7 +1,7 @@
 {
   "id":"./",
-  "name":"Abdul Awal Personal Dashboard",
-  "short_name":"Awal Dashboard",
+  "name":"Dashboard",
+  "short_name":"Dashboard",
   "description":"Personal control center and dashboard for Abdul Awal.",
   "lang":"en",
   "start_url":"./",
