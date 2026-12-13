@@ -21,6 +21,11 @@ button,input{font:inherit}.cfa-print-header{display:none}.topbar{background:line
 body{padding-bottom:124px}@media print{.cfa-bottom-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
 
+<style id="cfa-admin-above-personal-nav">
+/* Keep CFA Admin navigation directly above the Personal Dashboard bottom navigation. */
+.cfa-bottom-nav{bottom:calc(70px + env(safe-area-inset-bottom))!important}
+</style>
+
 <style id="cfa-responsive-polish">
 html{width:100%;overflow-x:hidden;scroll-behavior:smooth}
 body{width:100%;min-width:0;overflow-x:hidden}
