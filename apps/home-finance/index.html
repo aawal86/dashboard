@@ -324,5 +324,11 @@ function renderBars(yearFiltered){
     });
 }
 </script>
+<script>
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(error=>console.warn('Offline service worker registration failed:',error)));
+}
+</script>
+<script src="../../offline-status.js"></script>
 </body>
 </html>

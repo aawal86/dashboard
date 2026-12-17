@@ -277,4 +277,10 @@ $("sx").onclick=()=>$("shr").close();
 try{if(localStorage.getItem("cfa_dark")=="1")setDark(true);if(localStorage.getItem("cfa_lang")=="en")setLang("en");else run()}catch(e){run()}
 render();fetchData();
 </script>
+<script>
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(error=>console.warn('Offline service worker registration failed:',error)));
+}
+</script>
+<script src="../../offline-status.js"></script>
 </body></html>
