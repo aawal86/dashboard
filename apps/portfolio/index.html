@@ -384,5 +384,11 @@ dd{text-align:right;margin:0;color:var(--ink);font-weight:650;overflow-wrap:anyw
  });
 })();
 </script>
+<script>
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(error=>console.warn('Offline service worker registration failed:',error)));
+}
+</script>
+<script src="../../offline-status.js"></script>
 </body>
 </html>
