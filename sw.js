@@ -2,7 +2,7 @@
  * Cache only the app shell and same-origin static assets. Never cache API/data requests.
  */
 const CACHE_PREFIX='aawal-dashboard-';
-const CACHE_NAME=CACHE_PREFIX+'v7';
+const CACHE_NAME=CACHE_PREFIX+'v8';
 const APP_SHELL=[
  './','./index.html','./manifest.webmanifest','./icons/icon.svg',
  './apps/my-economy/index.html','./apps/home-finance/index.html',
@@ -39,7 +39,10 @@ self.addEventListener('fetch',event=>{
     if(response&&response.ok)await cache.put(request,response.clone());
     return response;
    }catch(error){
-    return await cache.match(request)||await cache.match('./index.html')||await cache.match('./');
+    const direct=await cache.match(request);
+    if(direct)return direct;
+    const path=url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname+'/index.html';
+    return await cache.match(path)||await cache.match('./index.html')||await cache.match('./');
    }
   })());
   return;
@@ -47,12 +50,12 @@ self.addEventListener('fetch',event=>{
  if(!STATIC_DESTINATIONS.has(request.destination))return;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE_NAME);
-  const cached=await cache.match(request);
-  const refresh=fetch(request).then(response=>{
-   if(response&&response.ok)cache.put(request,response.clone());
+  try{
+   const response=await fetch(request);
+   if(response&&response.ok)await cache.put(request,response.clone());
    return response;
-  }).catch(()=>null);
-  if(cached){event.waitUntil(refresh);return cached;}
-  return await refresh||Response.error();
+  }catch(error){
+   return await cache.match(request)||Response.error();
+  }
  })());
 });
