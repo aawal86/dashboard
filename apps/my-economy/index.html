@@ -413,7 +413,7 @@ function exportToJSON(){
     zakatLiabilities:document.getElementById('zakatLiabilitiesInput').innerText,
     zakatSilverPrice:document.getElementById('zakatSilverPriceInput').innerText
   };
-  let blob=new Blob([JSON.stringify(ds,null,2)],{type:"application/json"});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=`Financial_Dashboard_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();
+  let blob=new Blob([JSON.stringify(ds,null,2)],{type:"application/json"});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=`My Economy-${new Date().toISOString().slice(0,10)}.json`;a.click();
 }
 
 function importFromJSON(e){
