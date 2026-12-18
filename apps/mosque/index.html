@@ -197,7 +197,7 @@ function delEdit(){if(editIdx>=0&&confirm(t('confirm'))){records.splice(editIdx,
 function exportBackup(){
   const a=document.createElement('a');
   a.href='data:text/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(records,null,2));
-  a.download='Al_Nur_Jame_Mosque_payments_'+new Date().toISOString().slice(0,10)+'.json';
+  a.download='Mosque-'+new Date().toISOString().slice(0,10)+'.json';
   document.body.appendChild(a);a.click();a.remove();toast(t('backed'));
 }
 function importBackup(e){
