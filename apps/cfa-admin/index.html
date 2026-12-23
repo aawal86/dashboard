@@ -325,7 +325,7 @@ function printMemberReceipt(index){const m=currentStatementMember,t=currentState
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(error=>console.warn('Offline service worker registration failed:',error)));
 }
-</script>
+<\/script>
 <script src="../../offline-status.js"></script>
 </body></html>';w.document.open();w.document.write(doc);w.document.close();w.focus();}
 function printExpenseReceipt(index){
