@@ -2,7 +2,7 @@
  * Cache only the app shell and same-origin static assets. Never cache API/data requests.
  */
 const CACHE_PREFIX='aawal-dashboard-';
-const CACHE_NAME=CACHE_PREFIX+'v12';
+const CACHE_NAME=CACHE_PREFIX+'v13';
 const APP_SHELL=[
  './','./index.html','./manifest.webmanifest','./icons/icon.svg',
  './apps/my-economy/index.html','./apps/home-finance/index.html',
